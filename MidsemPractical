@@ -1,0 +1,175 @@
+
+1️⃣ Practice UNIX Commands (basic demo)
+
+man ls
+echo "Hello UNIX"
+passwd
+uname -a
+who
+date
+cal
+banner UNIX
+tty
+pwd
+cd ..
+mkdir test
+rmdir test
+ls
+cp a.txt b.txt
+mv b.txt c.txt
+rm c.txt
+cat file.txt
+touch new.txt
+clear
+more file.txt
+wc file.txt
+cmp f1 f2
+diff f1 f2
+comm f1 f2
+tail file.txt
+cut -d":" -f1 /etc/passwd
+paste f1 f2
+sort file.txt
+tr a-z A-Z < file.txt
+uniq file.txt
+
+
+---
+
+2️⃣ Shell script: Biggest number
+
+#!/bin/bash
+read -p "Enter three numbers: " a b c
+
+max=$a
+[ $b -gt $max ] && max=$b
+[ $c -gt $max ] && max=$c
+
+echo "Biggest number is $max"
+
+
+---
+
+3️⃣ Create files & identify file type
+
+touch file.txt script.sh image.jpg
+ls -l
+file file.txt script.sh image.jpg
+
+
+---
+
+4️⃣ Leap year check
+
+#!/bin/bash
+read -p "Enter year: " y
+
+if (( (y%4==0 && y%100!=0) || y%400==0 ))
+then
+  echo "Leap Year"
+else
+  echo "Not a Leap Year"
+fi
+
+
+---
+
+5️⃣ Directory hierarchy + paths
+
+mkdir -p /home/user/docs/project
+tree /home/user/docs
+cd /home/user/docs/project      # Absolute path
+cd ../../                       # Relative path
+
+
+---
+
+6️⃣ Files with read, write, execute permission
+
+for f in *
+do
+  if [ -r $f -a -w $f -a -x $f ]
+  then
+    echo "$f has rwx permissions"
+  fi
+done
+
+
+---
+
+7️⃣ Internal & External commands + user creation
+
+type cd       # internal
+type ls       # external
+
+su root
+useradd testuser
+passwd testuser
+
+
+---
+
+8️⃣ Swap two numbers
+
+#!/bin/bash
+read -p "Enter two numbers: " a b
+temp=$a
+a=$b
+b=$temp
+echo "After swap: a=$a b=$b"
+
+
+---
+
+9️⃣ Create & manage user
+
+su root
+useradd demo
+passwd demo
+usermod -aG sudo demo
+userdel demo
+
+
+---
+
+🔟 GCD & LCM
+
+#!/bin/bash
+read -p "Enter two numbers: " a b
+x=$a
+y=$b
+
+while [ $y -ne 0 ]
+do
+  r=$((x % y))
+  x=$y
+  y=$r
+done
+
+gcd=$x
+lcm=$(( (a*b)/gcd ))
+
+echo "GCD = $gcd"
+echo "LCM = $lcm"
+
+
+---
+
+1️⃣1️⃣ Array declaration & access
+
+#!/bin/bash
+arr=(10 20 30 40)
+echo "First element: ${arr[0]}"
+echo "All elements: ${arr[@]}"
+
+
+---
+
+🔥 Exam Tips
+
+Always start scripts with #!/bin/bash
+
+Use chmod +x script.sh
+
+Explain logic before execution in viva
+
